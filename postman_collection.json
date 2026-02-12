@@ -1,0 +1,415 @@
+{
+  "info": {
+    "name": "Express + MySQL + Sequelize + JWT API",
+    "description": "Collection Postman pour tester l'API Express avec Sequelize et JWT",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Vérifier API",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["/"]
+            },
+            "description": "Vérifier que l'API fonctionne correctement"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Signup - Premier Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Admin Principal\",\n  \"email\": \"admin@example.com\",\n  \"pass\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/admins/signup",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "admins", "signup"]
+            },
+            "description": "Créer le premier administrateur (sans authentification)"
+          },
+          "response": []
+        },
+        {
+          "name": "Signin - Connexion",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"pass\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/admins/signin",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "admins", "signin"]
+            },
+            "description": "Se connecter et recevoir un cookie JWT"
+          },
+          "response": []
+        },
+        {
+          "name": "Logout - Déconnexion",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/admins/logout",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "admins", "logout"]
+            },
+            "description": "Se déconnecter et supprimer le cookie JWT"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admins",
+      "item": [
+        {
+          "name": "Get All Admins",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/admins",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "admins"]
+            },
+            "description": "Récupérer tous les administrateurs"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Admin by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/admins/{{admin_id}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "admins", "{{admin_id}}"]
+            },
+            "description": "Récupérer un admin par son ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Admin (Auth Required)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Nouvel Admin\",\n  \"email\": \"nouveau@example.com\",\n  \"pass\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/admins/signup",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "admins", "signup"]
+            },
+            "description": "Créer un nouvel admin (nécessite authentification si admins existent)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Admin",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Admin Modifié\",\n  \"pass\": \"newpassword123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/admins/{{admin_id}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "admins", "{{admin_id}}"]
+            },
+            "description": "Mettre à jour un administrateur"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Admin",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/admins/{{admin_id}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "admins", "{{admin_id}}"]
+            },
+            "description": "Supprimer un administrateur"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Students",
+      "item": [
+        {
+          "name": "Get All Students",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/students",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "students"]
+            },
+            "description": "Récupérer tous les étudiants"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Dupont\",\n  \"prenom\": \"Jean\",\n  \"email\": \"jean.dupont@example.com\",\n  \"annee\": 2024\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/students/add",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "students", "add"]
+            },
+            "description": "Ajouter un nouvel étudiant"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Student by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/students/{{student_id}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "students", "{{student_id}}"]
+            },
+            "description": "Récupérer un étudiant par son ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Student",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"annee\": 2025,\n  \"nom\": \"Dupont Modifié\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/students/{{student_id}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "students", "{{student_id}}"]
+            },
+            "description": "Mettre à jour un étudiant"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Student",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/students/{{student_id}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "students", "{{student_id}}"]
+            },
+            "description": "Supprimer un étudiant"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Error Tests",
+      "item": [
+        {
+          "name": "Signin - Wrong Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"pass\": \"wrongpassword\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/admins/signin",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "admins", "signin"]
+            },
+            "description": "Tentative avec mot de passe incorrect"
+          },
+          "response": []
+        },
+        {
+          "name": "Signin - Non-existent User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"nonexistent@example.com\",\n  \"pass\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/admins/signin",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "admins", "signin"]
+            },
+            "description": "Tentative avec email inexistant"
+          },
+          "response": []
+        },
+        {
+          "name": "Access Protected Without Auth",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/students",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "students"]
+            },
+            "description": "Accès aux étudiants sans authentification"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Student - Duplicate Email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Dupont\",\n  \"prenom\": \"Jean\",\n  \"email\": \"jean.dupont@example.com\",\n  \"annee\": 2024\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/students/add",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "students", "add"]
+            },
+            "description": "Tentative de création avec email dupliqué"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "admin_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "student_id",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
